@@ -95,38 +95,34 @@
         }
 
         .avatar-wrapper {
-            position: relative;
-            width: 96px;
-            height: 96px;
-            margin: 0 auto 16px;
-            padding: 3px;
-            border-radius: var(--leaf-radius);
-            background: var(--gradiente-origem);
-            box-shadow: 0 10px 26px rgba(8, 145, 178, 0.28);
-        }
+    position: relative;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 16px;
+    padding: 2px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.55), rgba(30, 58, 138, 0.35));
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
 
-        .avatar {
-            width: 100%;
-            height: 100%;
-            border-radius: 25px 4px 25px 25px;
-            background-color: var(--marinho-origem);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Sora', sans-serif;
-            font-size: 1.75rem;
-            font-weight: 800;
-            color: var(--nevoa);
-            letter-spacing: -0.03em;
-        }
+.avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    background-color: var(--marinho-origem);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        .avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.12); /* aproxima levemente para esconder bordas brancas externas, se houver */
+    display: block;
+}
 
         h1 {
             font-family: 'Sora', sans-serif;
