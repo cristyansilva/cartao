@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrigeTech | Cartão Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            /* Ajuste estas variáveis caso o origetech.com.br use outra cor principal */
+            --bg-color: #070b14;
+            --card-bg: rgba(15, 23, 42, 0.82);
+            --primary: #0ea5e9;
+            --secondary: #2563eb;
+            --accent-glow: rgba(14, 165, 233, 0.22);
+            --whatsapp: #25D366;
+            --whatsapp-dark: #1ebe5d;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(148, 163, 184, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 15% 15%, var(--accent-glow) 0%, transparent 42%),
+                radial-gradient(circle at 85% 85%, rgba(37, 99, 235, 0.18) 0%, transparent 42%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 36px 24px 28px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 0 24px var(--accent-glow);
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: #0b1120;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .nfc-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #0b1120;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .bio {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 28px;
+            padding: 0 8px;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn i {
+            font-size: 1.25rem;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.24);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(37, 211, 102, 0.34);
+        }
+
+        .btn-website {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(37, 99, 235, 0.22));
+            color: var(--text-main);
+            border: 1px solid rgba(14, 165, 233, 0.45);
+        }
+
+        .btn-website:hover {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(37, 99, 235, 0.32));
+            transform: translateY(-2px);
+        }
+
+        .btn-website i {
+            color: var(--primary);
+        }
+
+        .btn-instagram {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-instagram:hover {
+            background: linear-gradient(45deg, rgba(240, 148, 51, 0.14), rgba(220, 39, 67, 0.14), rgba(188, 24, 136, 0.14));
+            border-color: rgba(220, 39, 67, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-instagram i {
+            color: #e1306c;
+        }
+
+        .btn-contact {
+            background: rgba(14, 165, 233, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-contact:hover {
+            background: rgba(14, 165, 233, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .secondary-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 12px;
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        .btn-small:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-small i {
+            font-size: 0.95rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #0f172a;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            border: 1px solid var(--primary);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            margin-top: 28px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            opacity: 0.75;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <div class="avatar-wrapper">
+            <div class="avatar">OT</div>
+            <div class="nfc-badge" title="Conexão NFC">
+                <i class="fa-solid fa-wifi" style="transform: rotate(90deg);"></i>
+            </div>
+        </div>
+
+        <h1>OrigeTech</h1>
+        <p class="bio">Soluções Inteligentes, Tecnologia & Identificação NFC. Conecte-se com um toque.</p>
+
+        <div class="links">
+            <a href="https://wa.me/5548984584501?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20plaquinha"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i>
+                Falar sobre a Plaquinha
+            </a>
+
+            <a href="https://origetech.com.br"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-website">
+                <i class="fa-solid fa-globe"></i>
+                Visitar origetech.com.br
+            </a>
+
+            <a href="https://www.instagram.com/origetech?evlk=b3R0MGlxMHV1a2o1&utm_source=qr"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-instagram">
+                <i class="fa-brands fa-instagram"></i>
+                Seguir no Instagram
+            </a>
+
+            <button onclick="downloadVCard()" class="btn btn-contact">
+                <i class="fa-solid fa-address-card"></i>
+                Salvar Contato na Agenda
+            </button>
+
+            <div class="secondary-actions">
+                <button onclick="copyLink()" class="btn btn-small">
+                    <i class="fa-regular fa-copy"></i> Copiar Link
+                </button>
+                <button onclick="sharePage()" class="btn btn-small">
+                    <i class="fa-solid fa-share-nodes"></i> Compartilhar
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            Conectado via NFC • OrigeTech
+        </footer>
+    </main>
+
+    <div id="toast" class="toast">Link copiado!</div>
+
+    <script>
+        function downloadVCard() {
+            const vcard = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "N:OrigeTech;;;;",
+                "FN:OrigeTech",
+                "ORG:OrigeTech",
+                "TEL;TYPE=CELL,VOICE:+5548984584501",
+                "URL:https://origetech.com.br",
+                "NOTE:Soluções Inteligentes e Tecnologia NFC",
+                "END:VCARD"
+            ].join("\n");
+
+            const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "OrigeTech.vcf";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Contato gerado! Abra o arquivo para salvar.");
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast("Link copiado para a área de transferência!");
+            });
+        }
+
+        function sharePage() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'OrigeTech | Cartão Digital',
+                    text: 'Confira o cartão digital da OrigeTech:',
+                    url: window.location.href
+                });
+            } else {
+                copyLink();
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 3000);
+        }
+    </script>
+</body>
+</html>
