@@ -4,35 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OrigeTech | Cartão Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            /* Ajuste estas variáveis caso o origetech.com.br use outra cor principal */
-            --bg-color: #070b14;
-            --card-bg: rgba(15, 23, 42, 0.82);
-            --primary: #0ea5e9;
-            --secondary: #2563eb;
-            --accent-glow: rgba(14, 165, 233, 0.22);
+            --marinho-origem: #070F22;
+            --surface: #0D1833;
+            --surface-elevated: rgba(16, 30, 62, 0.88);
+            --azul-raiz: #1E3A8A;
+            --petroleo: #0891B2;
+            --ciano-sinal: #22D3EE;
+            --nevoa: #EEF3FA;
+            --grafite: #94A3B8;
             --whatsapp: #25D366;
-            --whatsapp-dark: #1ebe5d;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: rgba(148, 163, 184, 0.16);
+            --whatsapp-dark: #16A34A;
+            --leaf-radius: 28px 6px 28px 28px;
+            --btn-leaf-radius: 16px 6px 16px 16px;
+            --gradiente-origem: linear-gradient(135deg, #1E3A8A 0%, #0891B2 52%, #22D3EE 100%);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
+            background-color: var(--marinho-origem);
             background-image:
-                radial-gradient(circle at 15% 15%, var(--accent-glow) 0%, transparent 42%),
-                radial-gradient(circle at 85% 85%, rgba(37, 99, 235, 0.18) 0%, transparent 42%);
-            color: var(--text-main);
+                radial-gradient(circle at 15% 12%, rgba(34, 211, 238, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 85% 88%, rgba(30, 58, 138, 0.35) 0%, transparent 48%),
+                linear-gradient(to right, rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            color: var(--nevoa);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -42,196 +50,268 @@
 
         .container {
             width: 100%;
-            max-width: 400px;
-            background: var(--card-bg);
+            max-width: 410px;
+            background: var(--surface-elevated);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--border-color);
-            border-radius: 28px;
-            padding: 36px 24px 28px;
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            border-radius: var(--leaf-radius);
+            padding: 34px 24px 26px;
             text-align: center;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
-            animation: fadeIn 0.5s ease-out;
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+            animation: fadeIn 0.45s ease-out;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(14px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        .status-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ciano-sinal);
+            background: rgba(34, 211, 238, 0.08);
+            border: 1px solid rgba(34, 211, 238, 0.25);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        .node-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--ciano-sinal);
+            box-shadow: 0 0 10px var(--ciano-sinal);
+            display: inline-block;
+            flex-shrink: 0;
         }
 
         .avatar-wrapper {
             position: relative;
-            width: 96px;
-            height: 96px;
+            width: 92px;
+            height: 92px;
             margin: 0 auto 16px;
-            border-radius: 50%;
             padding: 3px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            box-shadow: 0 0 24px var(--accent-glow);
+            border-radius: var(--leaf-radius);
+            background: var(--gradiente-origem);
+            box-shadow: 0 10px 26px rgba(8, 145, 178, 0.28);
         }
 
         .avatar {
             width: 100%;
             height: 100%;
-            border-radius: 50%;
-            background-color: #0b1120;
+            border-radius: 25px 4px 25px 25px;
+            background-color: var(--marinho-origem);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
+            font-family: 'Sora', sans-serif;
+            font-size: 1.75rem;
             font-weight: 800;
-            color: var(--primary);
-            letter-spacing: -1px;
-        }
-
-        .nfc-badge {
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            background: #0b1120;
-            border: 2px solid var(--primary);
-            color: var(--primary);
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
+            color: var(--nevoa);
+            letter-spacing: -0.03em;
         }
 
         h1 {
-            font-size: 1.6rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 6px;
+            font-family: 'Sora', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
         }
 
-        .bio {
+        h1 span {
+            color: var(--ciano-sinal);
+            font-weight: 600;
+        }
+
+        .owner {
             font-size: 0.92rem;
-            color: var(--text-muted);
+            font-weight: 600;
+            color: var(--nevoa);
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            color: var(--grafite);
             line-height: 1.5;
-            margin-bottom: 28px;
-            padding: 0 8px;
+            margin-bottom: 24px;
         }
 
         .links {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
         }
 
         .btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 10px;
             width: 100%;
-            padding: 16px 20px;
-            border-radius: 16px;
+            padding: 15px 18px;
+            border-radius: var(--btn-leaf-radius);
             text-decoration: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.25s ease;
+            font-size: 0.96rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
             cursor: pointer;
             border: none;
         }
 
         .btn i {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
         }
 
         .btn-whatsapp {
             background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
-            color: #ffffff;
-            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.24);
+            color: #06130b;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.22);
         }
 
         .btn-whatsapp:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(37, 211, 102, 0.34);
+            box-shadow: 0 12px 24px rgba(37, 211, 102, 0.32);
         }
 
         .btn-website {
-            background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(37, 99, 235, 0.22));
-            color: var(--text-main);
-            border: 1px solid rgba(14, 165, 233, 0.45);
+            background: var(--gradiente-origem);
+            color: var(--nevoa);
+            box-shadow: 0 8px 20px rgba(8, 145, 178, 0.22);
         }
 
         .btn-website:hover {
-            background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(37, 99, 235, 0.32));
             transform: translateY(-2px);
-        }
-
-        .btn-website i {
-            color: var(--primary);
+            box-shadow: 0 12px 24px rgba(34, 211, 238, 0.24);
         }
 
         .btn-instagram {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--nevoa);
+            border: 1px solid rgba(148, 163, 184, 0.22);
         }
 
         .btn-instagram:hover {
-            background: linear-gradient(45deg, rgba(240, 148, 51, 0.14), rgba(220, 39, 67, 0.14), rgba(188, 24, 136, 0.14));
-            border-color: rgba(220, 39, 67, 0.5);
+            background: rgba(34, 211, 238, 0.08);
+            border-color: rgba(34, 211, 238, 0.45);
             transform: translateY(-2px);
         }
 
-        .btn-instagram i {
-            color: #e1306c;
+        .btn-pix {
+            background: rgba(14, 163, 113, 0.12);
+            color: #6EE7B7;
+            border: 1px solid rgba(14, 163, 113, 0.38);
+            flex-direction: column;
+            gap: 4px;
+            padding: 13px 18px;
+        }
+
+        .btn-pix:hover {
+            background: rgba(14, 163, 113, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-pix-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+
+        .pix-key-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--grafite);
         }
 
         .btn-contact {
-            background: rgba(14, 165, 233, 0.1);
-            color: var(--primary);
-            border: 1px solid rgba(14, 165, 233, 0.3);
+            background: rgba(34, 211, 238, 0.09);
+            color: var(--ciano-sinal);
+            border: 1px solid rgba(34, 211, 238, 0.35);
         }
 
         .btn-contact:hover {
-            background: rgba(14, 165, 233, 0.18);
+            background: rgba(34, 211, 238, 0.16);
             transform: translateY(-2px);
         }
 
         .secondary-actions {
             display: flex;
             gap: 10px;
-            margin-top: 6px;
+            margin-top: 4px;
         }
 
         .btn-small {
             flex: 1;
-            padding: 12px;
-            font-size: 0.85rem;
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
+            padding: 11px 12px;
+            font-size: 0.84rem;
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--grafite);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 12px 4px 12px 12px;
         }
 
         .btn-small:hover {
-            color: var(--text-main);
-            background: rgba(255, 255, 255, 0.08);
+            color: var(--nevoa);
+            background: rgba(255, 255, 255, 0.07);
         }
 
         .btn-small i {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-info {
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(148, 163, 184, 0.14);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--grafite);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .meta-info a {
+            color: var(--nevoa);
+            text-decoration: none;
+        }
+
+        .meta-info a:hover {
+            color: var(--ciano-sinal);
+        }
+
+        footer {
+            margin-top: 14px;
+            font-size: 0.78rem;
+            color: var(--grafite);
         }
 
         .toast {
             position: fixed;
-            bottom: 24px;
+            bottom: 22px;
             left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: #0f172a;
-            color: #fff;
-            padding: 10px 20px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            border: 1px solid var(--primary);
+            transform: translateX(-50%) translateY(90px);
+            background: var(--surface);
+            color: var(--nevoa);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            border: 1px solid var(--ciano-sinal);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
             opacity: 0;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             z-index: 100;
         }
 
@@ -239,27 +319,23 @@
             transform: translateX(-50%) translateY(0);
             opacity: 1;
         }
-
-        footer {
-            margin-top: 28px;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            opacity: 0.75;
-        }
     </style>
 </head>
 <body>
 
     <main class="container">
-        <div class="avatar-wrapper">
-            <div class="avatar">OT</div>
-            <div class="nfc-badge" title="Conexão NFC">
-                <i class="fa-solid fa-wifi" style="transform: rotate(90deg);"></i>
-            </div>
+        <div class="status-tag">
+            <span class="node-dot"></span>
+            NFC · CONTATO RÁPIDO
         </div>
 
-        <h1>OrigeTech</h1>
-        <p class="bio">Soluções Inteligentes, Tecnologia & Identificação NFC. Conecte-se com um toque.</p>
+        <div class="avatar-wrapper">
+            <div class="avatar">OT</div>
+        </div>
+
+        <h1>ORIGE<span>TECH</span></h1>
+        <p class="owner">Cristyan Silva</p>
+        <p class="tagline">Tecnologia que nasce do seu negócio. Reservas e Gestão.</p>
 
         <div class="links">
             <a href="https://wa.me/5548984584501?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20plaquinha"
@@ -283,8 +359,16 @@
                rel="noopener noreferrer"
                class="btn btn-instagram">
                 <i class="fa-brands fa-instagram"></i>
-                Seguir no Instagram
+                Instagram · @origetech
             </a>
+
+            <button onclick="copyPix()" class="btn btn-pix">
+                <span class="btn-pix-main">
+                    <i class="fa-brands fa-pix"></i>
+                    Copiar Chave Pix
+                </span>
+                <span class="pix-key-label">13158504944</span>
+            </button>
 
             <button onclick="downloadVCard()" class="btn btn-contact">
                 <i class="fa-solid fa-address-card"></i>
@@ -301,24 +385,54 @@
             </div>
         </div>
 
+        <div class="meta-info">
+            <span>(48) 98458-4501</span>
+            <a href="mailto:cristyan@origetech.com.br">cristyan@origetech.com.br</a>
+        </div>
+
         <footer>
-            Conectado via NFC • OrigeTech
+            Da origem ao crescimento.
         </footer>
     </main>
 
     <div id="toast" class="toast">Link copiado!</div>
 
     <script>
+        const PIX_KEY = "13158504944";
+
+        function copyText(text, successMessage) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showToast(successMessage));
+                return;
+            }
+
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+            showToast(successMessage);
+        }
+
+        function copyPix() {
+            copyText(PIX_KEY, "Chave Pix copiada: " + PIX_KEY);
+        }
+
         function downloadVCard() {
             const vcard = [
                 "BEGIN:VCARD",
                 "VERSION:3.0",
-                "N:OrigeTech;;;;",
-                "FN:OrigeTech",
+                "N:Silva;Cristyan;;;",
+                "FN:Cristyan Silva - OrigeTech",
                 "ORG:OrigeTech",
+                "TITLE:Tecnologia que nasce do seu negócio",
                 "TEL;TYPE=CELL,VOICE:+5548984584501",
+                "EMAIL;TYPE=PREF,INTERNET:cristyan@origetech.com.br",
                 "URL:https://origetech.com.br",
-                "NOTE:Soluções Inteligentes e Tecnologia NFC",
+                "NOTE:Pix: 13158504944 | Instagram: https://www.instagram.com/origetech",
                 "END:VCARD"
             ].join("\n");
 
@@ -326,7 +440,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
-            a.download = "OrigeTech.vcf";
+            a.download = "Cristyan_Silva_OrigeTech.vcf";
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -335,16 +449,14 @@
         }
 
         function copyLink() {
-            navigator.clipboard.writeText(window.location.href).then(() => {
-                showToast("Link copiado para a área de transferência!");
-            });
+            copyText(window.location.href, "Link copiado para a área de transferência!");
         }
 
         function sharePage() {
             if (navigator.share) {
                 navigator.share({
                     title: 'OrigeTech | Cartão Digital',
-                    text: 'Confira o cartão digital da OrigeTech:',
+                    text: 'Cartão digital de Cristyan Silva — OrigeTech:',
                     url: window.location.href
                 });
             } else {
