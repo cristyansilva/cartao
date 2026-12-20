@@ -4,26 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tech NFC | Cartão Digital</title>
-    <link rel="icon" type="image/jpeg" href="favicon_fundo.png">
+    <link rel="icon" type="image/png" href="favicon_fundo.png">
+    <meta name="theme-color" content="#0B0F1A">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --marinho-origem: #070F22;
-            --surface: #0D1833;
-            --surface-elevated: rgba(16, 30, 62, 0.88);
-            --azul-raiz: #1E3A8A;
-            --petroleo: #0891B2;
-            --ciano-sinal: #22D3EE;
-            --nevoa: #EEF3FA;
+            --marinho-origem: #0B0F1A;
+            --surface: #141A28;
+            --surface-elevated: rgba(20, 26, 40, 0.88);
+            --azul-raiz: #8FB81A;
+            --petroleo: #B4E02C;
+            --ciano-sinal: #D5FF3B;
+            --nevoa: #F7F7F7;
             --grafite: #94A3B8;
             --whatsapp: #25D366;
             --whatsapp-dark: #16A34A;
             --leaf-radius: 28px 6px 28px 28px;
             --btn-leaf-radius: 16px 6px 16px 16px;
-            --gradiente-origem: linear-gradient(135deg, #1E3A8A 0%, #0891B2 52%, #22D3EE 100%);
+            --gradiente-origem: linear-gradient(135deg, #8FB81A 0%, #B4E02C 52%, #D5FF3B 100%);
         }
 
         * {
@@ -35,10 +36,10 @@
         body {
             background-color: var(--marinho-origem);
             background-image:
-                radial-gradient(circle at 15% 12%, rgba(34, 211, 238, 0.14) 0%, transparent 42%),
-                radial-gradient(circle at 85% 88%, rgba(30, 58, 138, 0.35) 0%, transparent 48%),
-                linear-gradient(to right, rgba(34, 211, 238, 0.035) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+                radial-gradient(circle at 15% 12%, rgba(213, 255, 59, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 85% 88%, rgba(213, 255, 59, 0.06) 0%, transparent 48%),
+                linear-gradient(to right, rgba(213, 255, 59, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(213, 255, 59, 0.035) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
             color: var(--nevoa);
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -55,7 +56,7 @@
             background: var(--surface-elevated);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(34, 211, 238, 0.2);
+            border: 1px solid rgba(213, 255, 59, 0.2);
             border-radius: var(--leaf-radius);
             padding: 34px 24px 26px;
             text-align: center;
@@ -77,8 +78,8 @@
             letter-spacing: 0.08em;
             text-transform: uppercase;
             color: var(--ciano-sinal);
-            background: rgba(34, 211, 238, 0.08);
-            border: 1px solid rgba(34, 211, 238, 0.25);
+            background: rgba(213, 255, 59, 0.08);
+            border: 1px solid rgba(213, 255, 59, 0.25);
             padding: 5px 12px;
             border-radius: 999px;
             margin-bottom: 18px;
@@ -101,7 +102,7 @@
     margin: 0 auto 16px;
     padding: 2px;
     border-radius: 24px;
-    background: linear-gradient(135deg, rgba(34, 211, 238, 0.55), rgba(30, 58, 138, 0.35));
+    background: linear-gradient(135deg, rgba(213, 255, 59, 0.55), rgba(213, 255, 59, 0.2));
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 
@@ -120,7 +121,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scale(1.12); /* aproxima levemente para esconder bordas brancas externas, se houver */
+    transform: none;
     display: block;
 }
 
@@ -192,13 +193,13 @@
 
         .btn-website {
             background: var(--gradiente-origem);
-            color: var(--nevoa);
-            box-shadow: 0 8px 20px rgba(8, 145, 178, 0.22);
+            color: var(--marinho-origem);
+            box-shadow: 0 8px 20px rgba(213, 255, 59, 0.22);
         }
 
         .btn-website:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(34, 211, 238, 0.24);
+            box-shadow: 0 12px 24px rgba(213, 255, 59, 0.24);
         }
 
         .btn-instagram {
@@ -208,8 +209,8 @@
         }
 
         .btn-instagram:hover {
-            background: rgba(34, 211, 238, 0.08);
-            border-color: rgba(34, 211, 238, 0.45);
+            background: rgba(213, 255, 59, 0.08);
+            border-color: rgba(213, 255, 59, 0.45);
             transform: translateY(-2px);
         }
 
@@ -241,13 +242,13 @@
         }
 
         .btn-contact {
-            background: rgba(34, 211, 238, 0.09);
+            background: rgba(213, 255, 59, 0.09);
             color: var(--ciano-sinal);
-            border: 1px solid rgba(34, 211, 238, 0.35);
+            border: 1px solid rgba(213, 255, 59, 0.35);
         }
 
         .btn-contact:hover {
-            background: rgba(34, 211, 238, 0.16);
+            background: rgba(213, 255, 59, 0.16);
             transform: translateY(-2px);
         }
 
@@ -433,13 +434,13 @@
                 "BEGIN:VCARD",
                 "VERSION:3.0",
                 "N:Silva;Cristyan;;;",
-                "FN:Cristyan Silva - OrigeTech",
-                "ORG:OrigeTech",
+                "FN:Cristyan Silva - Tech NFC",
+                "ORG:Tech NFC",
                 "TITLE:Tecnologia que nasce do seu negócio",
                 "TEL;TYPE=CELL,VOICE:+5548984584501",
                 "EMAIL;TYPE=PREF,INTERNET:cristyan@origetech.com.br",
-                "URL:https://origetech.com.br",
-                "NOTE:Pix: 13158504944 | Instagram: https://www.instagram.com/origetech",
+                "URL:https://www.instagram.com/tech_nfc_",
+                "NOTE:Pix: 13158504944 | Instagram: @tech_nfc_",
                 "END:VCARD"
             ].join("\n");
 
@@ -447,7 +448,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
-            a.download = "Cristyan_Silva_OrigeTech.vcf";
+            a.download = "Cristyan_Silva_TechNFC.vcf";
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
